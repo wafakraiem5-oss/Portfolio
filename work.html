@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Work — Wafa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/style.css?v=13" />
+</head>
+
+<body class="page-work">
+
+<header class="navbar">
+  <div class="nav-left">WAFA©</div>
+
+  <nav class="nav-center">
+    <a href="index.html">HOME</a>
+    <a href="work.html" class="active">WORK</a>
+    <a href="collection.html">COLLECTION</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+
+  <div class="nav-right">PARIS</div>
+</header>
+
+<main class="works">
+
+  <header class="works__header">
+    <h1>ALL WORKS</h1>
+    <p>Clique sur un projet pour ouvrir la preview.</p>
+  </header>
+
+  
+  <section class="work-grid" aria-label="Projets">
+
+    <button class="work-item" type="button" data-project="p1">
+      <img src="images/Image17.jpg" alt="Projet 01">
+      <span class="work-title">PROJET 01</span>
+    </button>
+
+    <button class="work-item is-contain" type="button" data-project="p2">
+      <img src="images/Image19.jpg" alt="Projet 02">
+      <span class="work-title">PROJET 02</span>
+    </button>
+
+    <button class="work-item" type="button" data-project="p3">
+      <img src="images/Image1.jpg" alt="Projet 03">
+      <span class="work-title">PROJET 03</span>
+    </button>
+
+    <button class="work-item is-contain" type="button" data-project="p4">
+      <img src="images/Image21.jpg" alt="Projet 04">
+      <span class="work-title">PROJET 04</span>
+    </button>
+
+    <button class="work-item" type="button" data-project="p5">
+      <img src="images/Image13.jpg" alt="Projet 05">
+      <span class="work-title">PROJET 05</span>
+    </button>
+
+    <button class="work-item" type="button" data-project="p6">
+      <img src="images/Image8.jpg" alt="Projet 06">
+      <span class="work-title">PROJET 06</span>
+    </button>
+
+  </section>
+</main>
+
+
+<div class="modal" id="projectModal" aria-hidden="true">
+  <div class="modal__backdrop" data-close="true"></div>
+
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-label="Détails du projet">
+    <button class="modal__close" type="button" data-close="true" aria-label="Fermer">✕</button>
+
+    <div class="product">
+
+      <section class="product__media" aria-label="Galerie images">
+        <div class="product__preview" id="pmPreview">
+          <button class="nav nav--prev" id="pmPrev" type="button" aria-label="Image précédente">‹</button>
+
+          <img id="pmMainImg" src="" alt="">
+
+          <button class="nav nav--next" id="pmNext" type="button" aria-label="Image suivante">›</button>
+
+          <div class="counter" id="pmCounter">1 / 1</div>
+        </div>
+
+        <div class="thumbs" id="pmThumbs" aria-label="Miniatures"></div>
+      </section>
+
+      <aside class="product__info" aria-label="Description du projet">
+        <div class="top">
+          <h2 id="pmTitle"></h2>
+          <p id="pmCategory"></p>
+        </div>
+
+        <div class="meta">
+          <div class="row"><span>Rôle</span><p id="pmRole"></p></div>
+          <div class="row"><span>Année</span><p id="pmYear"></p></div>
+          <div class="row"><span>Outils</span><p id="pmTools"></p></div>
+          <div class="row row--full"><span>Description</span><p id="pmDesc"></p></div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const PROJECTS = {
+  p1:{
+    title:"PROJET 01",
+    category:"PHOTOGRAPHIE",
+    role:"BOOK PHOTO",
+    year:"2024",
+    tools:"Photoshop, Lightroom",
+    desc:"Réalisation d’un book photo pour Horea une mannequin, mettant en valeur sa polyvalence, son expressivité et sa présence face à l’objectif. Ce projet explore différents styles du naturel à l’éditorial avec un travail soigné sur la lumière, les textures et les ambiances afin de révéler toute la singularité du modèle.",
+    images:["images/Image17.jpg","images/Image15.jpg","images/Image16.jpg"]
+  },
+  p2:{
+    title:"PROJET 02",
+    category:"DESIGN GRAPHIQUE",
+    role:"Design graphique",
+    year:"2025",
+    tools:"Illustrator",
+    desc:"Création d'une identité visuelle complète, comprenant le logo, la palette de couleurs, les typographies et un univers d'inspiration. Le travail s'est concentré sur la construction d'un système graphique cohérent et harmonieux, capable de donner une ligne directrice claire à l'ensemble des supports de communication. L'objectif était d'assurer une image forte, reconnaissable et visuellement équilibrée.",
+    images:["images/Image19.jpg"],
+    contain:true
+  },
+  p3:{
+    title:"PROJET 03",
+    category:"PHOTOGRAPHIE",
+    role:"Photographie",
+    year:"2024",
+    tools:"Photoshop, Lightroom",
+    desc:"Série urbaine réalisée à Barcelone, centrée sur le jeu entre architecture, lumière naturelle et atmosphère de la ville. Entre façades baignées de soleil et passages plus bruts, les images mettent en valeur les lignes, les textures et les contrastes qui donnent à Barcelone son identité visuelle, à la fois chaleureuse et vibrante.",
+    images:["images/Image1.jpg","images/Image2.jpg","images/Image3.jpg"]
+  },
+  p4:{
+    title:"PROJET 04",
+    category:"UX / UI",
+    role:"UX/UI Designer",
+    year:"2025",
+    tools:"Figma",
+    desc:"Conception de maquettes UI/UX sur Figma, avec une attention particulière portée à la hiérarchie visuelle, à la lisibilité et à la fluidité du parcours utilisateur. Un travail centré sur la création d’interfaces claires, intuitives et cohérentes, pensées pour offrir une expérience simple et efficace.",
+    images:["images/Image21.jpg","images/Image22.jpg"],
+    contain:true
+  },
+  p5:{
+    title:"PROJET 05",
+    category:"DESIGN DIGITAL",
+    role:"Photographe",
+    year:"2023",
+    tools:"Photoshop, Lightroom",
+    desc:"Reportage visuel réalisé pour CTRLA Production House, mettant en lumière un temps de création chorégraphique en studio. Les images valorisent le travail d’équipe, la vision créative et l’exigence du processus de production, tout en soulignant l’identité visuelle contemporaine et l’approche professionnelle de la structure.",
+    images:["images/Image13.jpg","images/Image14.jpg"]
+  },
+  p6:{
+    title:"PROJET 06",
+    category:"PHOTOGRAPHIE",
+    role:"Photographe",
+    year:"2021-2025",
+    tools:"Photoshop,Lightroom",
+    desc:"Série de portraits réalisés en studio, explorant l’intensité du regard et la force de la présence. Le travail en noir et blanc met l’accent sur les expressions, les textures de peau et le jeu subtil entre ombre et lumière, afin de révéler la personnalité de chaque modèle avec sincérité et profondeur. Une approche minimaliste et intemporelle, centrée sur l’humain et l’émotion.",
+    images:["images/Image8.jpg","images/Image7.jpg","images/Image6.jpg","images/Image9.jpg"]
+  }
+};
+
+const modal = document.getElementById("projectModal");
+const mainImg = document.getElementById("pmMainImg");
+const preview = document.getElementById("pmPreview");
+
+const thumbs = document.getElementById("pmThumbs");
+const pmPrev = document.getElementById("pmPrev");
+const pmNext = document.getElementById("pmNext");
+const pmCounter = document.getElementById("pmCounter");
+
+const pmTitle = document.getElementById("pmTitle");
+const pmCategory = document.getElementById("pmCategory");
+const pmRole = document.getElementById("pmRole");
+const pmYear = document.getElementById("pmYear");
+const pmTools = document.getElementById("pmTools");
+const pmDesc = document.getElementById("pmDesc");
+
+let current = null;
+let index = 0;
+
+function openModal(k){
+  current = PROJECTS[k];
+  if(!current) return;
+
+  index = 0;
+
+  pmTitle.textContent = current.title || "";
+  pmCategory.textContent = current.category || "";
+  pmRole.textContent = current.role || "";
+  pmYear.textContent = current.year || "";
+  pmTools.textContent = current.tools || "";
+  pmDesc.textContent = current.desc || "";
+
+  buildThumbs();
+  updateImage();
+
+  modal.classList.add("is-open");
+  modal.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal(){
+  modal.classList.remove("is-open");
+  modal.setAttribute("aria-hidden","true");
+  document.body.style.overflow = "";
+
+  thumbs.innerHTML = "";
+  mainImg.src = "";
+  mainImg.classList.remove("is-contain");
+  preview.classList.remove("is-contain");   
+  current = null;
+  index = 0;
+}
+
+function updateImage(){
+  if(!current) return;
+
+  const src = current.images[index];
+  mainImg.src = src;
+  mainImg.alt = `${current.title} — image ${index+1}`;
+  pmCounter.textContent = `${index+1} / ${current.images.length}`;
+
+  // ✅ contain = marges + taille visible (p2/p4)
+  const useContain = !!current.contain;
+  mainImg.classList.toggle("is-contain", useContain);
+  preview.classList.toggle("is-contain", useContain);
+
+  thumbs.querySelectorAll(".thumb").forEach((t,i)=>{
+    t.classList.toggle("is-active", i === index);
+  });
+}
+
+function buildThumbs(){
+  thumbs.innerHTML = "";
+
+  current.images.forEach((s,i)=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "thumb" + (i === 0 ? " is-active" : "");
+    b.addEventListener("click", ()=>{
+      index = i;
+      updateImage();
+    });
+
+    const img = document.createElement("img");
+    img.src = s;
+    img.alt = `${current.title} miniature ${i+1}`;
+    b.appendChild(img);
+
+    thumbs.appendChild(b);
+  });
+
+  const multi = current.images.length > 1;
+  thumbs.style.display = multi ? "flex" : "none";
+  pmPrev.style.display = multi ? "grid" : "none";
+  pmNext.style.display = multi ? "grid" : "none";
+}
+
+function prev(){
+  if(!current) return;
+  index = (index - 1 + current.images.length) % current.images.length;
+  updateImage();
+}
+
+function next(){
+  if(!current) return;
+  index = (index + 1) % current.images.length;
+  updateImage();
+}
+
+document.querySelectorAll(".work-item").forEach(btn=>{
+  btn.addEventListener("click", ()=> openModal(btn.dataset.project));
+});
+
+pmPrev.addEventListener("click", prev);
+pmNext.addEventListener("click", next);
+
+modal.addEventListener("click", (e)=>{
+  if(e.target?.dataset?.close === "true") closeModal();
+});
+
+document.addEventListener("keydown", (e)=>{
+  if(!modal.classList.contains("is-open")) return;
+  if(e.key === "Escape") closeModal();
+  if(e.key === "ArrowLeft") prev();
+  if(e.key === "ArrowRight") next();
+});
+</script>
+
+</body>
+</html>
